@@ -26,7 +26,13 @@ export async function loadTable(force){
   if(!force && tbl.f && tbl.ll && map.distance(tbl.ll,ll)<8000 && tbl.model===model) return renderTable();
   if(tbl.loading) return; tbl.loading=true; tbl.ll=ll; tbl.model=model;
   const la=ll.lat.toFixed(3), lo=ll.lng.toFixed(3);
-  const fu=`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=temperature_2m,weather_code,is_day,precipitation,cloud_cover,visibility,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,snowfall,freezing_level_height&daily=sunrise,sunset&wind_speed_unit=kn&timezone=auto&forecast_days=3`;
+  // altitude exacte du point (IGN) : Open-Meteo corrige alors la température pour cette altitude
+  // au lieu de son relief mondial à 90 m (fonds de vallée, crêtes)
+  tbl.alt=null;
+  try{ const ja=await Promise.race([getJSON(`https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?lon=${ll.lng.toFixed(5)}&lat=${ll.lat.toFixed(5)}&resource=ign_rge_alti_wld&zonly=true`), new Promise((_,rj)=>setTimeout(()=>rj(0),2500))]);
+    const z=ja && ja.elevations && ja.elevations[0]; if(typeof z==="number" && z>-100) tbl.alt=Math.round(z); }catch(e){}
+  const elev = tbl.alt!=null ? `&elevation=${tbl.alt}` : "";
+  const fu=`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}${elev}&hourly=temperature_2m,weather_code,is_day,precipitation,cloud_cover,visibility,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,snowfall,freezing_level_height&daily=sunrise,sunset&wind_speed_unit=kn&timezone=auto&forecast_days=3`;
   try{
     const [f,m]=await Promise.all([
       getJSON(fu+(model!=="best_match"?`&models=${model}`:"")).catch(()=>getJSON(fu)),
@@ -44,7 +50,7 @@ export function renderTable(){
   const mi=t=>hm?hm.time.indexOf(t):-1, cell=(i,inner,extra="")=>{ const t=h.time[i], hr=+t.slice(11,13);
     return `<td data-t="${t}" class="${t===sel?"sel ":""}${i===i0?"now ":""}${hr>=21||hr<7?"night ":""}${hr===0?"d0 ":""}${extra}">${inner}</td>`; };
   const bg=(sc,v,a=.75)=>{ const c=colorAt(sc,v); return `background:rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a*c[3]/255})`; };
-  const mname=tbl.force?"Point choisi":tbl.gps?(R()?"Ma position":"Au bateau"):"Centre carte";
+  const mname=(tbl.force?"Point choisi":tbl.gps?(R()?"Ma position":"Au bateau"):"Centre carte")+(tbl.alt!=null && tbl.alt>=150 ? `<small class="alt" title="Températures calculées pour l'altitude IGN du point">${tbl.alt.toLocaleString("fr-FR")} m</small>` : "");
   let days='<tr class="dayr"><th>'+mname+'</th>'+cols.map((i,n)=>{ const t=h.time[i], hr=+t.slice(11,13);
     const dd0=tbl.f.daily, di=dd0&&dd0.time?dd0.time.indexOf(t.slice(0,10)):-1, sun=di>=0&&dd0.sunrise?` · ☀ ${dd0.sunrise[di].slice(11,16)}–${dd0.sunset[di].slice(11,16)}`:"";
     const lab=(n===0||hr===0)?new Date(t.slice(0,10)+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"})+sun:"";

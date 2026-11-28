@@ -186,7 +186,7 @@ export function setOverlay(type){
   $("tAnim").hidden = !(type && OVT[type].anim); $("tAnim").classList.toggle("on", ov.anim);
   $("tModel").disabled = !type || OVT[type].api!=="fc";
   $("tbar").hidden=!type; document.documentElement.style.setProperty("--tl", type ? ($("tbar").offsetHeight+8)+"px" : "0px"); setTimeout(crowdCheck,260);
-  if(type) renderTable();
+  if(type){ renderTable(); if(tbl.open) loadTable(); } // recharge si la carte a bougé depuis (loadTable ne refait rien à moins de 8 km)
   if(type){ if(measuring) stopMeasure(); ov.layer.addTo(map); loadOverlay();
     const ch=document.querySelector(`#tChips button[data-t="${type}"]`); if(ch) ch.scrollIntoView({inline:"center",block:"nearest"}); }
   else { map.removeLayer(ov.layer); }
