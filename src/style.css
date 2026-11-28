@@ -527,7 +527,7 @@ body.night #tbar{background:#2a1210;color:#ff8a7a}
 #sMeteo #meteoMsg{color:#4A5D73}
 body.night #sMeteo{background:#1a0000;color:#ff5a4a}
 /* Panneau météo : tableau façon « Prévisions détaillées », choix de la couche en touchant une ligne */
-#tTblBtn{display:none!important} body.rando #tChips{display:none!important}
+#tTblBtn{display:none!important}
 #tbar .tbl{max-height:min(30vh,270px);overflow:auto;overscroll-behavior:contain}
 #tbar .tbl tr.hh td,#tbar .tbl tr.hh th{position:sticky;top:0;z-index:2;background:#fff}
 #tbar .tbl tr.hh th{z-index:3;background:#F7F9FB}
@@ -664,3 +664,26 @@ body:not(.rando) .offcard{background:#EAF2FB}
 .v3-ic{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;padding:0}
 .v3-ic svg{width:21px;height:21px} .v3-ic[aria-pressed="true"]{background:#FFF3E0;border-color:#FF7A00;color:#E65100} .v3-ic[aria-expanded="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 #v3SetBox{padding:2px 6px 2px} #v3Leg{padding:6px 6px 0;margin:0}
+
+/* Panneau météo épuré : couche et lieu en tête, ▶ pour défiler, réglages derrière ⚙ */
+#tbar .thead2{display:flex;gap:8px;align-items:center;padding-right:40px;margin:0 0 6px}
+#tbar .hbtn{flex:none;height:36px;border:0;border-radius:18px;padding:0 14px;background:#0B2F5B;color:#fff;font:700 14px var(--sans);cursor:pointer;white-space:nowrap}
+#tbar .hbtn.place{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;background:#EEF2F6;color:#0B2F5B;font-weight:600}
+#tbar #tChips{display:none;flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding:2px 0 8px}
+#tbar #tChips.open{display:flex} #tbar #tChips button{padding:8px 12px}
+#tPlaceBox{margin:0 0 8px} #tPlaceBox .pq{display:flex;gap:6px}
+#tQ{flex:1;min-width:0;height:40px;border:1px solid #DCE4EC;border-radius:12px;padding:0 12px;font:500 15px var(--sans);color:#0B2F5B;background:#fff}
+#tPlaceMe{flex:none;height:40px;border:0;border-radius:12px;padding:0 12px;background:#EEF2F6;color:#0B2F5B;font:600 13px var(--sans)}
+#tQRes{max-height:34vh;overflow:auto} #tQRes>div{padding:9px 4px;border-bottom:1px solid #EEF2F6;font:500 14px var(--sans);color:#0B2F5B}
+#tbar.menu .thd, #tbar.menu .tlrow, #tbar.menu .tact, #tbar.menu #tTbl, #tbar.menu #tLegend, #tbar.menu .train{display:none!important}
+#tbar .tlrow{display:flex;align-items:center;gap:8px}
+#tbar .tlrow .tl{flex:1;min-width:0}
+#tPlay{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#FF7A00;color:#fff;font:700 15px var(--sans);cursor:pointer}
+#tPlay.on{background:#0B2F5B}
+#tbar .tlbtns{display:none!important}
+#tbar .trow{display:none!important} #tbar.gear:not(.mini) .trow{display:flex!important;margin-top:6px}
+#tbar .tact{display:flex;gap:6px;margin-top:6px;overflow-x:auto;scrollbar-width:none} #tbar .tact .tog{flex:none;padding:7px 11px}
+#tbar #tGear{margin-left:auto} #tbar.gear #tGear{background:#E8F0FB;border-color:#1D6FB8}
+#tbar.mini .tact{display:none}
+#tbar #tLegend{height:12px;margin:0 0 4px;border-radius:6px}
+body.night #tbar .hbtn{background:#3a0000;color:#ff5a4a}

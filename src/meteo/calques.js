@@ -128,7 +128,7 @@ export function drawOverlay(){
     ov.data.forEach((d,k)=>{ if(k>=ov.grid||d.v[i]==null||d.dir[i]==null) return; const r=Math.floor(k/ov.cols), c=k%ov.cols; if(r%2||c%2) return;
       L.marker(ov.pts[k],{icon:arrowIcon(d.dir[i],d.v[i],t),keyboard:false,interactive:false}).addTo(ov.layer); });
   }
-  $("tTime").textContent = t.name+" · "+fmtT(ov.data[0].time[i]);
+  $("tTime").textContent = fmtT(ov.data[0].time[i]); if($("tLyr")) $("tLyr").textContent = t.name+" ▾";
   document.documentElement.style.setProperty("--tl", ($("tbar").offsetHeight+8)+"px");
   drawTimeline(); if(!$("sCurve").hidden && cv.data) drawCurve();
   drawField(); drawLegend(); updatePicker(); startParticles();
@@ -195,7 +195,7 @@ function setModel(m){ model=m; store.set("model",m); $("tModel").value=m; $("men
   if(ov.type && OVT[ov.type].api==="fc") loadOverlay(ov.idx); if(tbl.open) loadTable(true); toast("Modèle : "+modelName(m)); }
 export function tErrShow(t){ $("tErrT").textContent=t; $("tErr").hidden=false; fixTl(); }
 export function setFold(open){ store.set("tbarOpen",open); $("tbar").classList.toggle("mini",!open); $("tFold").setAttribute("aria-expanded",open);
-  $("tFoldTxt").textContent = open ? "Réduire ﹀" : "Détails ︿"; if(open && tbl.open) loadTable(); fixTl(); setTimeout(()=>{ drawLegend(); drawTimeline(); },30); }
+  $("tFoldTxt").textContent = open ? "Réduire ﹀" : "Heure par heure ︿"; if(open && tbl.open) loadTable(); fixTl(); setTimeout(()=>{ drawLegend(); drawTimeline(); },30); }
 
 // Démarrage (appelé par main.js, dans l'ordre d'origine)
 export function initCalques(){

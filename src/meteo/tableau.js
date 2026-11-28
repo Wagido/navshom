@@ -50,7 +50,7 @@ export function renderTable(){
   const mi=t=>hm?hm.time.indexOf(t):-1, cell=(i,inner,extra="")=>{ const t=h.time[i], hr=+t.slice(11,13);
     return `<td data-t="${t}" class="${t===sel?"sel ":""}${i===i0?"now ":""}${hr>=21||hr<7?"night ":""}${hr===0?"d0 ":""}${extra}">${inner}</td>`; };
   const bg=(sc,v,a=.75)=>{ const c=colorAt(sc,v); return `background:rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a*c[3]/255})`; };
-  const mname=(tbl.force?"Point choisi":tbl.gps?(R()?"Ma position":"Au bateau"):"Centre carte")+(tbl.alt!=null && tbl.alt>=150 ? `<small class="alt" title="Températures calculées pour l'altitude IGN du point">${tbl.alt.toLocaleString("fr-FR")} m</small>` : "");
+  const mname=(tbl.force?(tbl.placeName||"Point choisi"):tbl.gps?(R()?"Ma position":"Au bateau"):"Centre carte")+(tbl.alt!=null && tbl.alt>=150 ? `<small class="alt" title="Températures calculées pour l'altitude IGN du point">${tbl.alt.toLocaleString("fr-FR")} m</small>` : "");
   let days='<tr class="dayr"><th>'+mname+'</th>'+cols.map((i,n)=>{ const t=h.time[i], hr=+t.slice(11,13);
     const dd0=tbl.f.daily, di=dd0&&dd0.time?dd0.time.indexOf(t.slice(0,10)):-1, sun=di>=0&&dd0.sunrise?` · ☀ ${dd0.sunrise[di].slice(11,16)}–${dd0.sunset[di].slice(11,16)}`:"";
     const lab=(n===0||hr===0)?new Date(t.slice(0,10)+"T12:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric"})+sun:"";

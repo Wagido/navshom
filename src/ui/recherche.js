@@ -9,6 +9,13 @@ import { $ } from "../utils.js";
 
 /* ---- Recherche de lieux (IGN) ---- */
 let qT=null;
+// liste de lieux pour une saisie (sommets, ports, lieux-dits, communes, adresses)
+export async function geoSearch(q){
+  const [a,b]=await Promise.all([
+    getJSON(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&index=poi&limit=6`).catch(()=>({features:[]})),
+    getJSON(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=5`).catch(()=>({features:[]}))]);
+  return [...a.features.map(f=>({name:[].concat(f.properties.name||f.properties.toponym||"")[0], sub:[].concat(f.properties.category||[])[0]||"", city:[[].concat(f.properties.city||[])[0], [].concat(f.properties.postcode||[])[0]].filter(Boolean).join(" "), c:f.geometry.coordinates})),
+          ...b.features.map(f=>({name:f.properties.label, sub:f.properties.type==="municipality"?"commune":"adresse", city:f.properties.postcode||"", c:f.geometry.coordinates}))].filter(x=>x.name).slice(0,8); }
 async function search(q){
   const el=$("qRes"); el.innerHTML='<p class="note">Recherche…</p>';
   try{

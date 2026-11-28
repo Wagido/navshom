@@ -40,7 +40,7 @@ export function drawField(){
 // petits chiffres répartis régulièrement (≈ tous les 85 px), valeur interpolée
 const UNIT_SHORT={"°C":"°","mm/h":"mm","cm/h":"cm","hPa":"hPa"};
 function drawNumbers(g, f, sz){
-  const t=f.t, gap=sz.x>900?115:88, ox=(map.containerPointToLayerPoint([0,0]).x % gap + gap) % gap, oy=(map.containerPointToLayerPoint([0,0]).y % gap + gap) % gap;
+  const t=f.t, gap=sz.x>900?160:125, ox=(map.containerPointToLayerPoint([0,0]).x % gap + gap) % gap, oy=(map.containerPointToLayerPoint([0,0]).y % gap + gap) % gap;
   g.font="600 11px Inter,system-ui,sans-serif"; g.textAlign="center"; g.textBaseline="middle";
   g.font="700 12px Inter,system-ui,sans-serif"; g.lineJoin="round";
   const ui=[[0,0,64,64],[sz.x-64,0,sz.x,150],[0,sz.y-260,70,sz.y],[sz.x-70,sz.y-260,sz.x,sz.y]]; // évite les boutons

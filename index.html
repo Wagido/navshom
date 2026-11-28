@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Balise">
 <!-- Version de l'appli, à incrémenter à chaque publication. checkUpdate la relit dans la page servie pour proposer la mise à jour. -->
-<script>window.APP_VERSION = "2026.11.28-b";</script>
+<script>window.APP_VERSION = "2026.11.28-c";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -93,7 +93,9 @@
 <!-- Frise temps vent / courant -->
 <div id="tbar" hidden class="mini">
   <button id="tClose" aria-label="Fermer la météo sur la carte">✕</button>
-  <button id="tFold" aria-expanded="false"><span class="fold-bar"></span><span id="tFoldTxt">Détails ︿</span></button>
+  <button id="tFold" aria-expanded="false"><span class="fold-bar"></span><span id="tFoldTxt">Heure par heure ︿</span></button>
+  <div class="thead2"><button id="tLyr" class="hbtn" aria-haspopup="true">Vent ▾</button><button id="tPlace" class="hbtn place" aria-haspopup="true">📍 <span id="tPlaceT">Centre carte</span> ▾</button></div>
+  <div id="tPlaceBox" hidden><div class="pq"><input id="tQ" type="search" placeholder="Rechercher un lieu, un sommet, un port…" autocomplete="off"><button id="tPlaceMe" title="Revenir à ma position">📍 Ici</button></div><div class="wplist" id="tQRes"></div></div>
   <div class="chips" id="tChips"></div>
   <div id="tErr" hidden role="status"><span id="tErrT" style="flex:1">Pas de prévision : le service ne répond pas.</span><button id="tErrGo">Réessayer</button></div>
   <canvas id="tLegend"></canvas>
@@ -103,7 +105,8 @@
   <div class="tnote" id="tNote" hidden>⚠ Modèle de 8 km : courants des goulets et des raz très sous-estimés (Port-Navalo, Raz de Sein…).</div>
   <div class="sunl" id="tSun"></div>
   <div class="tbl" id="tTbl" hidden></div>
-  <div class="tl"><canvas id="tGraph"></canvas><input type="range" id="tSlider" min="0" max="47" value="0" aria-label="Heure, faire glisser"></div>
+  <div class="tlrow"><button id="tPlay" aria-label="Faire défiler les heures">▶</button><div class="tl"><canvas id="tGraph"></canvas><input type="range" id="tSlider" min="0" max="47" value="0" aria-label="Heure, faire glisser"></div></div>
+  <div class="tact"><button id="tGear" class="tog" aria-label="Réglages météo">⚙ Réglages</button></div>
   <div class="tlbtns"><button id="tm3">−3 h</button><button id="tm1">−1 h</button><button id="tnow">Maint.</button><button id="tp1">+1 h</button><button id="tp3">+3 h</button></div>
 </div>
 
