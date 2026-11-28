@@ -180,6 +180,9 @@ export function setOverlay(type){
   $("mapCur").classList.toggle("on",type==="cur"); $("mapWind").classList.toggle("on",type==="wind");
   document.querySelectorAll("#tChips button[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===type));
   $("tNote").hidden = type!=="cur";
+  // étiquette de la couche sur la carte
+  if(type){ const t=OVT[type]; $("lyrTag").textContent=t.name+" · "+({"nd":"nœuds","°C":"°C","hPa":"hPa","mm/h":"mm/h","%":"%","km":"km","cm":"cm","cm/h":"cm/h","m":"mètres"}[t.unit]||t.unit); }
+  $("lyrTag").hidden=!type;
   $("tAnim").hidden = !(type && OVT[type].anim); $("tAnim").classList.toggle("on", ov.anim);
   $("tModel").disabled = !type || OVT[type].api!=="fc";
   $("tbar").hidden=!type; document.documentElement.style.setProperty("--tl", type ? ($("tbar").offsetHeight+8)+"px" : "0px"); setTimeout(crowdCheck,260);

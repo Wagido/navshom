@@ -38,6 +38,7 @@ export function drawField(){
   if(ov.nums) drawNumbers(g, f, sz);
 }
 // petits chiffres répartis régulièrement (≈ tous les 85 px), valeur interpolée
+const UNIT_SHORT={"°C":"°","mm/h":"mm","cm/h":"cm","hPa":"hPa"};
 function drawNumbers(g, f, sz){
   const t=f.t, gap=sz.x>900?115:88, ox=(map.containerPointToLayerPoint([0,0]).x % gap + gap) % gap, oy=(map.containerPointToLayerPoint([0,0]).y % gap + gap) % gap;
   g.font="600 11px Inter,system-ui,sans-serif"; g.textAlign="center"; g.textBaseline="middle";
@@ -47,8 +48,13 @@ function drawNumbers(g, f, sz){
     if(x<12||y<70) continue; if(ui.some(([a,b,c,d])=>x>a&&x<c&&y>b&&y<d)) continue;
     if(t.api==="mar" && isLandXY(x,y)) continue;
     const v=sampleS(f,x,y); if(v==null) continue;
-    const txt = t.dec ? v.toFixed(t.dec) : String(Math.round(v));
-    g.lineWidth=3.5; g.strokeStyle="rgba(255,255,255,.92)"; g.strokeText(txt,x,y); g.fillStyle="#0B2F5B"; g.fillText(txt,x,y);
+    // chiffre + unité courte, pour ne jamais confondre vent et température
+    const num=(t.dec ? v.toFixed(t.dec).replace(".",",") : String(Math.round(v))).replace("-","−"), un=UNIT_SHORT[t.unit]??t.unit;
+    g.font="700 12px Inter,system-ui,sans-serif"; const w1=g.measureText(num).width; g.font="600 9.5px Inter,system-ui,sans-serif"; const w2=un?g.measureText(" "+un).width:0;
+    const x0=x-(w1+w2)/2; g.textAlign="left";
+    g.font="700 12px Inter,system-ui,sans-serif"; g.lineWidth=3.5; g.strokeStyle="rgba(255,255,255,.92)"; g.strokeText(num,x0,y); g.fillStyle="#0B2F5B"; g.fillText(num,x0,y);
+    if(un){ g.font="600 9.5px Inter,system-ui,sans-serif"; g.lineWidth=3; g.strokeText(" "+un,x0+w1,y+1); g.fillStyle="#4A5D73"; g.fillText(" "+un,x0+w1,y+1); }
+    g.textAlign="center";
   }
   g.shadowBlur=0; g.shadowColor="transparent";
 }

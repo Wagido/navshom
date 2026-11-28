@@ -375,6 +375,8 @@ body.night #sMenu .card{background:#1a0000;border-color:#3a1010} body.night .hb{
 .forleg span{display:flex;align-items:center;gap:6px;line-height:1.2}
 .forleg i{flex:none;width:12px;height:12px;border-radius:3px;border:1px solid rgba(11,47,91,.15)}
 .forleg small{display:block;margin-top:8px;color:var(--muted)}
+#lyrTag{position:fixed;z-index:940;left:calc(var(--sl) + 12px);top:calc(var(--st) + 84px);background:rgba(11,47,91,.88);color:#fff;font:600 12.5px var(--sans);padding:5px 10px;border-radius:12px;pointer-events:none;box-shadow:0 2px 8px rgba(11,47,91,.25)}
+#lyrTag[hidden]{display:none} body.dlmode #lyrTag, body.measuring #lyrTag{display:none}
 #forFloat{position:fixed;z-index:950;left:calc(var(--sl) + 12px);bottom:calc(var(--sb) + 96px);max-width:min(70vw,300px);background:rgba(255,255,255,.95);border-radius:14px;box-shadow:0 6px 18px rgba(11,47,91,.18);padding:8px 10px;display:flex;flex-direction:column;gap:4px;font:500 12.5px var(--sans);color:#0B2F5B;pointer-events:none}
 #forFloat[hidden],#geoFloat[hidden]{display:none}
 #geoFloat{position:fixed;z-index:950;right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 96px);max-width:min(62vw,280px);background:rgba(255,255,255,.95);border-radius:14px;box-shadow:0 6px 18px rgba(11,47,91,.18);padding:8px 10px;display:flex;flex-direction:column;gap:4px;font:500 12px var(--sans);color:#0B2F5B;pointer-events:none}
