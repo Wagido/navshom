@@ -668,13 +668,9 @@ body:not(.rando) .offcard{background:#EAF2FB}
 /* Panneau météo épuré : couche et lieu en tête, ▶ pour défiler, réglages derrière ⚙ */
 #tbar .thead2{display:flex;gap:8px;align-items:center;padding-right:40px;margin:0 0 6px}
 #tbar .hbtn{flex:none;height:36px;border:0;border-radius:18px;padding:0 14px;background:#0B2F5B;color:#fff;font:700 14px var(--sans);cursor:pointer;white-space:nowrap}
-#tbar .hbtn.place{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;background:#EEF2F6;color:#0B2F5B;font-weight:600}
+#tbar .hplace{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px var(--sans);color:#4A5D73}
 #tbar #tChips{display:none;flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding:2px 0 8px}
 #tbar #tChips.open{display:flex} #tbar #tChips button{padding:8px 12px}
-#tPlaceBox{margin:0 0 8px} #tPlaceBox .pq{display:flex;gap:6px}
-#tQ{flex:1;min-width:0;height:40px;border:1px solid #DCE4EC;border-radius:12px;padding:0 12px;font:500 15px var(--sans);color:#0B2F5B;background:#fff}
-#tPlaceMe{flex:none;height:40px;border:0;border-radius:12px;padding:0 12px;background:#EEF2F6;color:#0B2F5B;font:600 13px var(--sans)}
-#tQRes{max-height:34vh;overflow:auto} #tQRes>div{padding:9px 4px;border-bottom:1px solid #EEF2F6;font:500 14px var(--sans);color:#0B2F5B}
 #tbar.menu .thd, #tbar.menu .tlrow, #tbar.menu .tact, #tbar.menu #tTbl, #tbar.menu #tLegend, #tbar.menu .train{display:none!important}
 #tbar .tlrow{display:flex;align-items:center;gap:8px}
 #tbar .tlrow .tl{flex:1;min-width:0}
