@@ -26,5 +26,5 @@ export function initPanneaux(){
   SPOTS.forEach((sp,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=sp[0]; $("spot").appendChild(o); });
   $("spot").insertAdjacentHTML("afterbegin",'<option value="" selected>Choisir…</option>');
   $("spot").onchange = e => { if(e.target.value==="") return; const sp=SPOTS[+e.target.value]; setFollow(false); map.setView(sp[1], sp[2]); closeSheets(); e.target.value=""; };
-  $("bSearch").onclick = () => { $("sMenu").classList.add("searching"); menuCounts(); renderWps(); openSheet("sMenu"); setTimeout(()=>$("q").focus(),50); };
+  $("bSearch").onclick = () => import("./trouver.js").then(m=>m.openFind());
 }

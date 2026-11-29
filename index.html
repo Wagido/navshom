@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Balise">
 <!-- Version de l'appli, à incrémenter à chaque publication. checkUpdate la relit dans la page servie pour proposer la mise à jour. -->
-<script>window.APP_VERSION = "2026.11.28-c";</script>
+<script>window.APP_VERSION = "2026.11.29-a";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -42,6 +42,11 @@
     <button data-m="mer" role="radio">Mer</button>
     <button data-m="rando" role="radio">Rando</button>
   </div>
+</div>
+<button id="bFind" aria-label="Rechercher un lieu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg><span>Rechercher un lieu</span></button>
+<div id="find" hidden role="dialog" aria-label="Rechercher un lieu">
+  <div class="fbar"><button id="findX" aria-label="Fermer la recherche">←</button><input id="fq" type="search" placeholder="Ville, sommet, lac, refuge, port…" autocomplete="off" enterkeyhint="search"><button id="fqClr" aria-label="Effacer" hidden>✕</button></div>
+  <div id="fRes"></div>
 </div>
 <div class="col" id="colTR">
   <div class="grp">

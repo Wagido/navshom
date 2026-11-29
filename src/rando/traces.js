@@ -23,7 +23,7 @@ function curSpeed(){ // km/h sur les 30 dernières secondes
   while(i>0 && tN-P[i-1][2]<=30){ d+=map.distance([P[i-1][0],P[i-1][1]],[P[i][0],P[i][1]]); i--; }
   const dt=tN-P[i][2]; if(Date.now()/1000-tN>15) return 0; return dt>=5 ? d/dt*3.6 : 0; }
 function renderRun(){
-  const on = rec && rec.on && rec.act==="run"; $("runHud").hidden=!on; if(!on) return;
+  const on = rec && rec.on && rec.act==="run"; $("runHud").hidden=!on; document.body.classList.toggle("running",on); if(!on) return;
   $("runHud").classList.toggle("paused", rec.paused);
   const d=rec.dist||0, h=recDuration(), v=rec.paused?0:curSpeed();
   $("rhDist").textContent=(d/1000).toFixed(2).replace(".",","); $("rhDur").textContent=fmtClock(h);

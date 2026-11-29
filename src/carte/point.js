@@ -44,7 +44,7 @@ function showPoint(ll, wp){
     $("pC2c").href=`https://www.camptocamp.org/routes?bbox=${Math.round(x-d)},${Math.round(y-d)},${Math.round(x+d)},${Math.round(y+d)}`; }
   $("pGeo").hidden=true; if(R() && typeof geoAt==="function"){ const g=geoAt(ll); if(g){ $("pGeo").hidden=false; $("pGeoT").textContent=g; } }
 }
-export function meteoHere(ll){ closeSheets(); tbl.force=ll; tbl.placeName=null; markTmp(ll); if(!ov.type) setOverlay("wind"); setFold(true); loadTable(true); }
+export function meteoHere(ll, name){ closeSheets(); tbl.force=ll; tbl.placeName=name||null; markTmp(ll); if(!ov.type) setOverlay("wind"); setFold(true); loadTable(true); }
 export function updateRoute(){
   if(routeLine){ map.removeLayer(routeLine); routeLine=null; } if(routeMk){ map.removeLayer(routeMk); routeMk=null; }
   if(!routeTo) return;
