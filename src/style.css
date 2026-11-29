@@ -375,7 +375,7 @@ body.night #sMenu .card{background:#1a0000;border-color:#3a1010} body.night .hb{
 .forleg span{display:flex;align-items:center;gap:6px;line-height:1.2}
 .forleg i{flex:none;width:12px;height:12px;border-radius:3px;border:1px solid rgba(11,47,91,.15)}
 .forleg small{display:block;margin-top:8px;color:var(--muted)}
-#lyrTag{position:fixed;z-index:940;left:calc(var(--sl) + 12px);top:calc(var(--st) + 120px);background:rgba(11,47,91,.88);color:#fff;font:600 12.5px var(--sans);padding:5px 10px;border-radius:12px;pointer-events:none;box-shadow:0 2px 8px rgba(11,47,91,.25)}
+#lyrTag{position:fixed;z-index:940;left:calc(var(--sl) + 12px);top:calc(var(--st) + 84px);background:rgba(11,47,91,.88);color:#fff;font:600 12.5px var(--sans);padding:5px 10px;border-radius:12px;pointer-events:none;box-shadow:0 2px 8px rgba(11,47,91,.25)}
 #lyrTag[hidden]{display:none} body.dlmode #lyrTag, body.measuring #lyrTag{display:none}
 #forFloat{position:fixed;z-index:950;left:calc(var(--sl) + 12px);bottom:calc(var(--sb) + 96px);max-width:min(70vw,300px);background:rgba(255,255,255,.95);border-radius:14px;box-shadow:0 6px 18px rgba(11,47,91,.18);padding:8px 10px;display:flex;flex-direction:column;gap:4px;font:500 12.5px var(--sans);color:#0B2F5B;pointer-events:none}
 #forFloat[hidden],#geoFloat[hidden]{display:none}
@@ -687,22 +687,3 @@ body:not(.rando) .offcard{background:#EAF2FB}
 #tbar.mini .tact{display:none}
 #tbar #tLegend{height:12px;margin:0 0 4px;border-radius:6px}
 body.night #tbar .hbtn{background:#3a0000;color:#ff5a4a}
-
-/* Recherche de lieu sur l'écran principal */
-#bFind{position:fixed;z-index:950;left:calc(var(--sl) + 10px);top:calc(var(--st) + 70px);display:flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 13px;border:0;border-radius:21px;background:rgba(255,255,255,.97);color:#0B2F5B;font:600 14.5px var(--sans);box-shadow:var(--sh);cursor:pointer}
-#bFind svg{width:19px;height:19px;color:#FF7A00}
-body.running #bFind, body.navon #bFind, body.measuring #bFind, body.dlmode #bFind, body.finding #bFind{display:none}
-#find{position:fixed;inset:0;z-index:2050;background:#fff;display:flex;flex-direction:column;padding:calc(var(--st) + 10px) max(12px,var(--sr)) calc(var(--sb) + 10px) max(12px,var(--sl))}
-#find[hidden]{display:none}
-#find .fbar{display:flex;align-items:center;gap:6px;background:#F1F4F8;border-radius:24px;padding:0 6px;flex:none}
-#find .fbar button{flex:none;width:42px;height:46px;border:0;background:transparent;color:#0B2F5B;font:600 20px var(--sans);cursor:pointer}
-#fq{flex:1;min-width:0;height:48px;border:0;background:transparent;font:500 17px var(--sans);color:#0B2F5B;outline:none}
-#fq::-webkit-search-cancel-button{display:none}
-#fRes{flex:1;overflow:auto;padding:8px 2px}
-#fRes .fnote{font:600 12.5px var(--sans);color:#6B7C90;margin:10px 8px 4px}
-#fRes .frow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid #EEF2F6;background:transparent;padding:11px 6px;cursor:pointer}
-#fRes .fi{flex:none;width:36px;height:36px;border-radius:50%;background:#F1F4F8;display:flex;align-items:center;justify-content:center;font-size:18px}
-#fRes .ft{min-width:0} #fRes .ft b{display:block;font:600 16px var(--sans);color:#0B2F5B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fRes .ft small{display:block;font:500 13px var(--sans);color:#6B7C90;margin-top:2px}
-.fpop b{display:block;font:700 15px var(--sans);color:#0B2F5B} .fpop small{display:block;font:500 12.5px var(--sans);color:#6B7C90;margin:2px 0 8px}
-.fpop button{border:0;border-radius:16px;background:#0B2F5B;color:#fff;font:600 13px var(--sans);padding:8px 12px;cursor:pointer}
