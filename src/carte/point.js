@@ -23,7 +23,7 @@ let routeTo, routeLine, routeMk, wpLayer, mob, mobArmed;
 /* ================= Point / position ================= */
 export let pointMode="gps", pointLL=null;
 export function showGps(){
-  pointMode="gps"; pointWp=null; $("pSea").hidden=true; $("pC2c").hidden=true; $("aPin").hidden=false; $("aDelWp").hidden=true; $("pTitle").textContent="Ma position GPS"; $("pLabel").textContent="Position";
+  pointMode="gps"; pointWp=null; $("pSea").hidden=true; $("pC2c").hidden=true; $("pRA").hidden=true; $("aPin").hidden=false; $("aDelWp").hidden=true; $("pTitle").textContent="Ma position GPS"; $("pLabel").textContent="Position";
   $("pDistRow").querySelector("b").textContent="Vitesse et cap"; $("aRoute").hidden=true;
   $("pAltRow").hidden=true; $("pChips").innerHTML="";
   if(!last){ pointLL=null; $("pLL").textContent = gpsDenied ? "Localisation refusée. Autorisez-la dans les réglages du navigateur (le cadenas à côté de l'adresse) ou du téléphone, puis rouvrez l'appli." : "En attente du GPS…"; $("pDistRow").hidden=true; }
@@ -42,6 +42,10 @@ function showPoint(ll, wp){
   if(R()) pointInfo(ll);
   { const k=20037508.34/180, x=ll.lng*k, y=Math.log(Math.tan((90+ll.lat)*Math.PI/360))/(Math.PI/180)*k, d=4000;
     $("pC2c").href=`https://www.camptocamp.org/routes?bbox=${Math.round(x-d)},${Math.round(y-d)},${Math.round(x+d)},${Math.round(y+d)}`; }
+  { // RandoAlpes : carte 3D des Alpes (site séparé), ouverte sur ce point
+    const alpes = ll.lng>4.6 && ll.lng<8.4 && ll.lat>43.4 && ll.lat<46.9;
+    $("pRA").hidden=!alpes;
+    if(alpes) $("pRA").href=`https://wagido.github.io/RandoAlpes/#carte=13/${ll.lat.toFixed(5)}/${ll.lng.toFixed(5)}/0/60`; }
   $("pGeo").hidden=true; if(R() && typeof geoAt==="function"){ const g=geoAt(ll); if(g){ $("pGeo").hidden=false; $("pGeoT").textContent=g; } }
 }
 export function meteoHere(ll){ closeSheets(); tbl.force=ll; tbl.placeName=null; markTmp(ll); if(!ov.type) setOverlay("wind"); setFold(true); loadTable(true); }
